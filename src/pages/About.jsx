@@ -1,122 +1,270 @@
 import { Link } from 'react-router-dom'
+import Reveal from '../components/Reveal.jsx'
+import Counter from '../components/Counter.jsx'
+
+const u = (id, p = false) =>
+  `https://${p ? 'plus' : 'images'}.unsplash.com/${id}?w=1200&h=900&fit=crop&q=80&auto=format`
+
+const JOURNEY = [
+  { year: '1965', title: 'Founded',         desc: 'Established in Mumbai with a single product line — fire hoses for industrial use.' },
+  { year: '1985', title: 'Pan-India Reach', desc: 'Opened Delhi, Bangalore and regional offices. Product portfolio expanded 4×.' },
+  { year: '2002', title: 'Global Exports',  desc: 'Began exporting to Middle Eastern refineries — ADNOC, BAPCO, BPCL.' },
+  { year: '2018', title: 'Smart Tech',      desc: 'Integrated IoT-ready alarm panels and remote-monitored gaseous suppression.' },
+  { year: '2026', title: 'Today',           desc: '1M+ customers, 100M+ products delivered, presence in 50+ countries.' },
+]
+
+const PRINCIPLES = [
+  {
+    n: '01',
+    label: 'Mission',
+    title: 'Protect what matters most.',
+    desc: 'Deliver world-class fire-fighting solutions that protect lives, assets and the environment — through engineering excellence and uncompromising quality.',
+  },
+  {
+    n: '02',
+    label: 'Vision',
+    title: 'The trusted standard for fire safety.',
+    desc: 'Be the most trusted name in global fire safety — pioneering innovation, setting industry standards and saving more lives every single year.',
+  },
+  {
+    n: '03',
+    label: 'Values',
+    title: 'Integrity. Innovation. Excellence.',
+    desc: 'Four pillars guide every product and partnership: integrity, innovation, customer-centricity and operational excellence — held to without compromise.',
+  },
+]
+
+const CERTS = [
+  { code: 'ISO',  name: 'ISO 9001:2015',     scope: 'Quality Management' },
+  { code: 'NFPA', name: 'NFPA Member',       scope: 'Standards Authority' },
+  { code: 'UL',   name: 'UL Listed',         scope: 'Equipment Approval' },
+  { code: 'FM',   name: 'FM Approved',       scope: 'Fire Protection Spec' },
+  { code: 'LPCB', name: 'LPCB Certified',    scope: 'Loss Prevention' },
+  { code: 'BIS',  name: 'BIS · ISI',         scope: 'India Standards' },
+  { code: 'EN',   name: 'EN Compliant',      scope: 'European Norms' },
+  { code: 'VdS',  name: 'VdS Approved',      scope: 'German Certification' },
+]
 
 export default function About() {
   return (
     <>
-      <section className="banner">
-        <div className="container banner__inner">
-          <h1>About <span className="text-gradient">Sentinel</span></h1>
-          <p>Six decades of pioneering fire safety, trusted by industry leaders across the globe.</p>
-          <div className="crumbs"><Link to="/">Home</Link><span>/</span><span>About</span></div>
+      {/* ===== BANNER ===== */}
+      <section className="ab-banner">
+        <div className="ab-banner__bg" aria-hidden="true"></div>
+        <div className="container ab-banner__inner">
+          <Reveal as="span" className="ab-banner__chip" delay={0}>
+            <span className="ab-banner__chip-dot"></span>
+            Est. 1965 · Madhapur, Hyderabad
+          </Reveal>
+          <Reveal as="h1" className="ab-banner__title" delay={200}>
+            Six decades.<br />
+            <em>One mission.</em>
+          </Reveal>
+          <Reveal as="p" className="ab-banner__lead" delay={400}>
+            Engineering fire-safety solutions for the world's most demanding facilities — from
+            offshore oil platforms to pharmaceutical clean rooms.
+          </Reveal>
+          <Reveal className="ab-banner__crumb" delay={600}>
+            <Link to="/">Home</Link>
+            <span>/</span>
+            <span>Company</span>
+          </Reveal>
         </div>
       </section>
 
-      {/* STORY */}
-      <section className="section">
-        <div className="container story-grid">
-          <div className="story-img">
-            <img src="https://images.unsplash.com/photo-1582566402889-0d9d2f7e4e36?w=900&h=700&fit=crop&q=80" alt="Sentinel fire-fighting team" />
-            <div className="story-img__badge">
-              <strong>60+</strong>
-              <span>Years</span>
-            </div>
-          </div>
-          <div>
-            <span className="eyebrow">Our Story</span>
-            <h2>Pioneering Fire Safety Since 1965</h2>
-            <p>Sentinel Fire Solutions is an <strong>ISO 9001:2015 certified</strong> fire-fighting and fire safety equipment manufacturer with an extensive intercontinental supply chain, offering a wide range of fire rescue and safeguard products.</p>
-            <p>As a proud member of the <strong>National Fire Protection Association</strong>, our products carry approvals from ISI, UL, FM, VdS, LPCB, and GL — adhering to BIS, EN, and NFPA standards.</p>
-            <p>Today, with offices in Hyderabad, Delhi and Bangalore, and a state-of-the-art factory in Patancheru, we serve over <strong>1 million happy customers</strong> and have delivered <strong>100 million+ products</strong> worldwide.</p>
-            <Link to="/contact" className="btn btn--primary">Partner With Us</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* MISSION VISION VALUES */}
-      <section className="section about" style={{paddingTop: 0}}>
+      {/* ===== INTRO QUOTE ===== */}
+      <section className="ab-intro">
         <div className="container">
-          <div className="section__head">
-            <span className="eyebrow">What Drives Us</span>
-            <h2 className="section__title">Mission · Vision · <span className="text-orange">Values</span></h2>
-          </div>
-          <div className="mvv-grid">
-            <div className="mvv">
-              <div className="mvv__icon">🎯</div>
-              <h3>Our Mission</h3>
-              <p>To deliver world-class fire-fighting solutions that protect lives, assets and the environment — through engineering excellence and uncompromising quality.</p>
+          <Reveal className="ab-intro__inner">
+            <span className="ab-intro__mark" aria-hidden="true">"</span>
+            <blockquote className="ab-intro__quote">
+              We don't just sell fire-fighting equipment.
+              <br />
+              We build trust between you and what comes next.
+            </blockquote>
+            <div className="ab-intro__signature">
+              <span className="ab-intro__line"></span>
+              <div>
+                <strong>Sentinel Fire Solutions</strong>
+                <span>Pvt. Ltd. · Hyderabad</span>
+              </div>
             </div>
-            <div className="mvv mvv--feature">
-              <div className="mvv__icon">🌟</div>
-              <h3>Our Vision</h3>
-              <p>To be the most trusted name in global fire safety — pioneering innovation, setting industry standards and saving more lives every single year.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ===== STORY — EDITORIAL SPLIT ===== */}
+      <section className="ab-story">
+        <div className="container ab-story__grid">
+          <Reveal className="ab-story__visual" delay={0}>
+            <div className="ab-story__img">
+              <img src={u('photo-1576707995936-a6cffe26ef7b')} alt="Sentinel team" />
             </div>
-            <div className="mvv">
-              <div className="mvv__icon">💎</div>
-              <h3>Our Values</h3>
-              <p>Integrity, innovation, customer-centricity and operational excellence — the four pillars that have guided every product, every project, every partnership.</p>
+            <div className="ab-story__badge">
+              <strong>60<small>+</small></strong>
+              <span>Years of trust</span>
             </div>
+            <div className="ab-story__caption">
+              Field engineers at a refinery installation, Patancheru — 2025.
+            </div>
+          </Reveal>
+
+          <div className="ab-story__body">
+            <Reveal as="span" className="eyebrow" delay={200}>— Our Story</Reveal>
+            <Reveal as="h2" className="ab-story__title" delay={350}>
+              From a single hose to <em>protecting a million sites.</em>
+            </Reveal>
+            <Reveal as="p" delay={500}>
+              Sentinel Fire Solutions started in 1965 with a single mission: build fire-fighting
+              equipment that doesn't fail. We were a small workshop in Mumbai then, manufacturing
+              one product — a heavy-duty rubber-lined fire hose.
+            </Reveal>
+            <Reveal as="p" delay={650}>
+              Six decades later, we are an <strong>ISO 9001:2015 certified</strong> manufacturer
+              with offices in Hyderabad, Delhi and Bangalore, a state-of-the-art factory in
+              Patancheru, and a footprint across <strong>50+ countries</strong>.
+            </Reveal>
+            <Reveal as="p" delay={800}>
+              Our products carry approvals from ISI, UL, FM, VdS, LPCB, and GL — adhering to BIS,
+              EN, and NFPA standards. As a member of the <strong>National Fire Protection
+              Association</strong>, we help shape the standards we follow.
+            </Reveal>
+            <Reveal className="ab-story__highlights" delay={950}>
+              <div>
+                <strong>1M+</strong>
+                <span>Customers protected</span>
+              </div>
+              <div>
+                <strong>100M+</strong>
+                <span>Products delivered</span>
+              </div>
+              <div>
+                <strong>9</strong>
+                <span>Industry sectors</span>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* TIMELINE */}
-      <section className="section" style={{background: 'var(--cream)'}}>
-        <div className="container">
-          <div className="section__head">
-            <span className="eyebrow">Our Journey</span>
-            <h2 className="section__title">Six Decades of <span className="text-orange">Milestones</span></h2>
-          </div>
-          <div className="timeline">
-            <div className="tl-card">
-              <div className="tl-year">1965</div>
-              <h4>Founded</h4>
-              <p>Sentinel Fire Solutions established in Hyderabad with a single-product line.</p>
-            </div>
-            <div className="tl-card">
-              <div className="tl-year">1985</div>
-              <h4>Pan-India Reach</h4>
-              <p>Opened Delhi, Bangalore and Mumbai offices, expanded product portfolio 4×.</p>
-            </div>
-            <div className="tl-card">
-              <div className="tl-year">2002</div>
-              <h4>Global Exports</h4>
-              <p>Began exporting to ADNOC, BAPCO and Middle East refineries.</p>
-            </div>
-            <div className="tl-card">
-              <div className="tl-year">2025</div>
-              <h4>1M+ Customers</h4>
-              <p>Crossed 1M customers, 100M products & 50+ country footprint.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CERTIFICATIONS */}
-      <section className="section">
-        <div className="container">
-          <div className="section__head">
-            <span className="eyebrow">Approvals & Compliance</span>
-            <h2 className="section__title">Certified to <span className="text-orange">Global Standards</span></h2>
-            <p className="section__lead">Our products carry approvals & certifications from the world's most respected authorities.</p>
-          </div>
-          <div className="cert-grid">
-            {['ISO', 'ISI', 'UL', 'FM', 'VdS', 'LPCB', 'GL', 'BIS', 'EN', 'NFPA', 'CE', 'BS'].map(c => (
-              <div key={c} className="cert">{c}</div>
+      {/* ===== NUMBERS BAND ===== */}
+      <section className="ab-numbers">
+        <div className="container ab-numbers__inner">
+          <Reveal as="span" className="ab-numbers__label" delay={0}>By the numbers</Reveal>
+          <div className="ab-numbers__grid">
+            {[
+              { n: 60,  s: '+',  t: 'Years of expertise' },
+              { n: 1,   s: 'M+', t: 'Happy customers' },
+              { n: 100, s: 'M+', t: 'Products delivered' },
+              { n: 50,  s: '+',  t: 'Countries served' },
+              { n: 9,   s: '',   t: 'Industry sectors' },
+              { n: 24,  s: '/7', t: 'Response support' },
+            ].map((x, i) => (
+              <Reveal key={x.t} className="ab-num" delay={i * 100}>
+                <div className="ab-num__top">
+                  <Counter end={x.n} />
+                  <span className="ab-num__suf">{x.s}</span>
+                </div>
+                <span className="ab-num__t">{x.t}</span>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="cta-strip">
-        <div className="container cta-strip__inner">
-          <div>
-            <h2>Join 1 Million+ customers who trust Sentinel</h2>
-            <p>From small businesses to global refineries — we protect what matters.</p>
-          </div>
-          <div className="cta-strip__btns">
-            <Link to="/contact" className="btn btn--white">Become a Partner</Link>
+      {/* ===== JOURNEY TIMELINE ===== */}
+      <section className="ab-journey">
+        <div className="container">
+          <Reveal className="ab-journey__head">
+            <span className="eyebrow">— The Journey</span>
+            <h2 className="ab-journey__title">
+              Six decades of <em>milestones.</em>
+            </h2>
+          </Reveal>
+
+          <div className="ab-journey__track">
+            <div className="ab-journey__line"></div>
+            {JOURNEY.map((m, i) => (
+              <Reveal key={m.year} className="ab-jm" delay={i * 200}>
+                <span className="ab-jm__dot"></span>
+                <span className="ab-jm__year">{m.year}</span>
+                <h4 className="ab-jm__title">{m.title}</h4>
+                <p className="ab-jm__desc">{m.desc}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
+      </section>
+
+      {/* ===== PRINCIPLES (Mission · Vision · Values) ===== */}
+      <section className="ab-principles">
+        <div className="container">
+          <Reveal className="ab-principles__head">
+            <span className="eyebrow">— What Drives Us</span>
+            <h2 className="ab-principles__title">
+              Three principles. Held to <em>without compromise.</em>
+            </h2>
+          </Reveal>
+
+          <div className="ab-principles__grid">
+            {PRINCIPLES.map((p, i) => (
+              <Reveal key={p.n} className="ab-prin" delay={i * 250}>
+                <span className="ab-prin__num">{p.n}</span>
+                <span className="ab-prin__label">{p.label}</span>
+                <h3 className="ab-prin__title">{p.title}</h3>
+                <p className="ab-prin__desc">{p.desc}</p>
+                <span className="ab-prin__line"></span>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== APPROVALS ===== */}
+      <section className="ab-approvals">
+        <div className="container">
+          <Reveal className="ab-approvals__head">
+            <span className="eyebrow">— Approvals & Compliance</span>
+            <h2 className="ab-approvals__title">
+              Certified to <em>global standards.</em>
+            </h2>
+            <p className="ab-approvals__lead">
+              Our products are tested, approved and certified by the most respected authorities in
+              fire-safety engineering across India, Europe and North America.
+            </p>
+          </Reveal>
+
+          <div className="ab-approvals__grid">
+            {CERTS.map((c, i) => (
+              <Reveal key={c.code} className="ab-cert" delay={i * 60}>
+                <span className="ab-cert__code">{c.code}</span>
+                <strong className="ab-cert__name">{c.name}</strong>
+                <span className="ab-cert__scope">{c.scope}</span>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== CTA ===== */}
+      <section className="ab-cta">
+        <Reveal className="container ab-cta__inner">
+          <span className="ab-cta__star" aria-hidden="true">✸</span>
+          <h2 className="ab-cta__title">
+            Build with the standard for <em>fire safety.</em>
+          </h2>
+          <p className="ab-cta__sub">Become a partner. Become a customer. Or just say hello.</p>
+          <div className="ab-cta__row">
+            <Link to="/contact" className="ab-cta__btn">
+              <span className="ab-cta__btn-circle">→</span>
+              Start a conversation
+            </Link>
+            <a href="tel:04043511500" className="ab-cta__tel">
+              <small>Or call us</small>
+              <strong>040 4351 1500</strong>
+            </a>
+          </div>
+        </Reveal>
       </section>
     </>
   )

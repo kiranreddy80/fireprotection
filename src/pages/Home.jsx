@@ -282,10 +282,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT — IMAGE LEFT, TEXT RIGHT */}
+      {/* ABOUT — CASCADING SEQUENTIAL REVEAL */}
       <section className="section about" id="about">
         <div className="container about__grid">
-          <div className="about__visual">
+          <Reveal className="about__visual" delay={0}>
             <div className="about-img">
               <img src={ai('professional fire safety engineering team inspecting industrial equipment, factory background, orange uniforms, teamwork', { w: 900, h: 900, seed: 2 })} alt="Sentinel Fire Protection" />
             </div>
@@ -299,19 +299,27 @@ export default function Home() {
               </div>
               <div><strong>ISO 9001:2015</strong><span>Quality Certified</span></div>
             </div>
-          </div>
+          </Reveal>
           <div className="about__content">
-            <span className="eyebrow">About Sentinel</span>
-            <h2 className="section__title">Six Decades of <span className="text-orange">Pioneering</span> Fire Safety Excellence</h2>
-            <p>Sentinel Fire Protection Industries is an <strong>ISO 9001:2015 certified</strong> fire-fighting and fire safety equipment manufacturer with an extensive intercontinental supply chain and a complete portfolio of fire rescue and safeguard products.</p>
-            <p>As a member of the <strong>National Fire Protection Association</strong>, our products carry approvals from ISI, UL, FM, VdS, LPCB, and GL — adhering to BIS, EN, and NFPA standards.</p>
-            <ul className="about__list">
+            <Reveal as="span" className="eyebrow" delay={300}>About Sentinel</Reveal>
+            <Reveal as="h2" className="section__title" delay={500}>
+              Six Decades of <span className="text-orange">Pioneering</span> Fire Safety Excellence
+            </Reveal>
+            <Reveal as="p" delay={700}>
+              Sentinel Fire Protection Industries is an <strong>ISO 9001:2015 certified</strong> fire-fighting and fire safety equipment manufacturer with an extensive intercontinental supply chain and a complete portfolio of fire rescue and safeguard products.
+            </Reveal>
+            <Reveal as="p" delay={900}>
+              As a member of the <strong>National Fire Protection Association</strong>, our products carry approvals from ISI, UL, FM, VdS, LPCB, and GL — adhering to BIS, EN, and NFPA standards.
+            </Reveal>
+            <Reveal as="ul" className="about__list" delay={1100}>
               <li><span className="check"></span>Premium-class fire-fighting devices</li>
               <li><span className="check"></span>Customizable, industry-specific solutions</li>
               <li><span className="check"></span>State-of-the-art technology integration</li>
               <li><span className="check"></span>Worldwide supply & service network</li>
-            </ul>
-            <Link to="/about" className="btn btn--primary">Know More About Us</Link>
+            </Reveal>
+            <Reveal delay={1300}>
+              <Link to="/about" className="btn btn--primary">Know More About Us</Link>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -319,17 +327,17 @@ export default function Home() {
       {/* STATS — ORANGE BAND */}
       <section className="stats">
         <div className="container stats__grid">
-          <div className="stat"><Counter end={60} /><span className="plus">+</span><p>Years of Experience</p></div>
-          <div className="stat"><Counter end={1} /><span className="plus">M+</span><p>Happy Customers</p></div>
-          <div className="stat"><Counter end={100} /><span className="plus">M+</span><p>Products Sold</p></div>
-          <div className="stat"><Counter end={50} /><span className="plus">+</span><p>Countries Served</p></div>
+          <Reveal className="stat" delay={0}><Counter end={60} /><span className="plus">+</span><p>Years of Experience</p></Reveal>
+          <Reveal className="stat" delay={150}><Counter end={1} /><span className="plus">M+</span><p>Happy Customers</p></Reveal>
+          <Reveal className="stat" delay={300}><Counter end={100} /><span className="plus">M+</span><p>Products Sold</p></Reveal>
+          <Reveal className="stat" delay={450}><Counter end={50} /><span className="plus">+</span><p>Countries Served</p></Reveal>
         </div>
       </section>
 
       {/* PRODUCTS — BENTO LAYOUT */}
       <section className="section prod-bento-section" id="products">
         <div className="container">
-          <div className="section__head sol-showcase__head">
+          <Reveal className="section__head sol-showcase__head">
             <div>
               <span className="eyebrow">Our Products</span>
               <h2 className="section__title">Premium Fire <span className="text-orange">Equipment</span> Catalogue</h2>
@@ -338,9 +346,12 @@ export default function Home() {
               100 Million+ products delivered worldwide. Every piece engineered for reliability and
               certified to global standards.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="prod-bento">
+          <div
+            ref={prodBentoRef}
+            className={`prod-bento reveal-stagger ${prodBentoVisible ? 'is-visible' : ''}`}
+          >
             {PRODUCTS.map((p, i) => (
               <Link key={p.title} to="/products" className={`pb pb--${i + 1}`}>
                 <div className="pb__img">
@@ -373,12 +384,15 @@ export default function Home() {
       <section className="section ind-dark" id="industries">
         <div className="ind-dark__bg"></div>
         <div className="container">
-          <div className="ind-dark__head">
+          <Reveal className="ind-dark__head">
             <span className="eyebrow eyebrow--light">Industries We Serve</span>
             <h2 className="section__title">Protecting Every Sector That Matters</h2>
-          </div>
+          </Reveal>
 
-          <div className="ind-dark__grid">
+          <div
+            ref={indGridRef}
+            className={`ind-dark__grid reveal-stagger ${indGridVisible ? 'is-visible' : ''}`}
+          >
             {INDUSTRIES.map(ind => (
               <Link key={ind.id} to="/industries" className="idc">
                 <IndustryIcon name={ind.icon} className="idc__icon" />
@@ -395,25 +409,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US — DARK NAVY BAND */}
+      {/* WHY CHOOSE US — CASCADING SEQUENTIAL REVEAL */}
       <section className="section why">
         <div className="container">
-          <div className="section__head">
+          <Reveal className="section__head">
             <span className="eyebrow">Why Sentinel</span>
             <h2 className="section__title">Four Pillars That Set Us <span className="text-orange">Apart</span></h2>
-          </div>
+          </Reveal>
           <div className="why__grid">
             {[
               { n: '01', t: 'High-Quality Service', d: 'Six decades of premium-class fire-fighting devices speak for our craftsmanship.' },
               { n: '02', t: 'Expert Team', d: 'Certified professionals offering customizable, end-to-end safety solutions.' },
               { n: '03', t: 'State-of-the-Art Tech', d: 'Advanced integration from monitors to self-acting smart sprinklers.' },
               { n: '04', t: 'Trade-Specific Personalization', d: 'Industry-tailored protection based on your materials, machinery & risk profile.' },
-            ].map(w => (
-              <div key={w.n} className="why-card">
+            ].map((w, i) => (
+              <Reveal key={w.n} className="why-card" delay={i * 250}>
                 <div className="why-num">{w.n}</div>
                 <h3>{w.t}</h3>
                 <p>{w.d}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -489,11 +503,14 @@ export default function Home() {
       {/* MEDIA / BLOG — FEATURE + TWO */}
       <section className="section blog" id="blog">
         <div className="container">
-          <div className="section__head">
+          <Reveal className="section__head">
             <span className="eyebrow">Media & Blogs</span>
             <h2 className="section__title">From Our <span className="text-orange">Newsroom</span></h2>
-          </div>
-          <div className="blog__layout">
+          </Reveal>
+          <div
+            ref={blogGridRef}
+            className={`blog__layout reveal-stagger ${blogGridVisible ? 'is-visible' : ''}`}
+          >
             <article className="b-feat">
               <div className="b-feat__img">
                 <img src={ai('futuristic firefighting robot LUF tracked vehicle with mist hose at industrial fire scene, advanced technology', { w: 1200, h: 800, seed: 31 })} alt="LUF Robots" />
@@ -527,7 +544,7 @@ export default function Home() {
 
       {/* CTA — MINIMAL & CREATIVE */}
       <section className="cta-min">
-        <div className="cta-min__inner">
+        <Reveal className="cta-min__inner">
           <span className="cta-min__star" aria-hidden="true">✸</span>
 
           <h2 className="cta-min__title">
@@ -554,7 +571,7 @@ export default function Home() {
               <strong>040 4351 1500</strong>
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* CONTACT — split form */}
@@ -562,7 +579,7 @@ export default function Home() {
         <div className="container ct-form-sec__grid">
 
           {/* LEFT — info column */}
-          <div className="ct-info">
+          <Reveal className="ct-info">
             <span className="eyebrow">— Get In Touch</span>
             <h2 className="ct-info__title">
               Let's talk <em>fire safety.</em>
@@ -609,10 +626,12 @@ export default function Home() {
               <span className="ct-info__dot" aria-hidden="true"></span>
               Currently online — average reply time <strong>under 4 hours</strong>
             </div>
-          </div>
+          </Reveal>
 
           {/* RIGHT — form */}
-          <form
+          <Reveal
+            as="form"
+            delay={200}
             className="ct-form"
             onSubmit={(e) => {
               e.preventDefault()
@@ -675,7 +694,7 @@ export default function Home() {
                 <span className="ct-form__arr">→</span>
               </button>
             </div>
-          </form>
+          </Reveal>
         </div>
       </section>
     </>
